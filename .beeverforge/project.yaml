@@ -12,8 +12,10 @@ setup: []
 
 # O piso de qualidade DE VERDADE. A plataforma roda estes comandos e lê o código
 # de saída — ela NÃO confia que o agente os tenha rodado.
-# advisory: true = o resultado é reportado, mas nunca bloqueia um merge.
+#
+# O `test` é BLOQUEANTE (sem `advisory: true`) de propósito: um job só reporta
+# verde se ao menos um gate bloqueante passar — `contracts/run.py:457`,
+# "todo gate bloqueante passou, e havia pelo menos um". Com todos os gates
+# advisory, `blocking` fica vazio e nenhum trabalho consegue ser aprovado.
 validate:
-  test:
-    command: "python3 -m unittest"
-    advisory: true
+  test: "python3 -m unittest"
