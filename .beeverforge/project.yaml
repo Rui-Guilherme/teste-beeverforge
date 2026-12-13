@@ -1,2 +1,19 @@
+# .beeverforge/project.yaml — o "plugue" deste projeto na plataforma.
+# O framework não sabe nada sobre este projeto além do que está declarado aqui.
 version: 1
 base_branch: main
+
+# Autonomia no merge: "human" = o bot abre o pull request, uma PESSOA faz o merge.
+merge_policy: human
+
+# Como instalar dependências no espaço de trabalho efêmero.
+# Vazio de propósito: os testes usam só a biblioteca padrão do Python.
+setup: []
+
+# O piso de qualidade DE VERDADE. A plataforma roda estes comandos e lê o código
+# de saída — ela NÃO confia que o agente os tenha rodado.
+# advisory: true = o resultado é reportado, mas nunca bloqueia um merge.
+validate:
+  test:
+    command: "python3 -m unittest"
+    advisory: true
